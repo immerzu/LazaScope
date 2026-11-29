@@ -342,7 +342,14 @@ func (v *vtPanel) run(b *view.Book, todo []virustotal.Candidate, quiet bool) {
 			v.stop = nil
 			v.ask.SetText(i18n.T("Ask VirusTotal now"))
 			v.rejudge()
-			text := fmt.Sprintf(i18n.T("VirusTotal: %d files asked about, %d answered from the last week, %d could not be read or asked about. What it said is in the lists, and anything flagged is under 08 Worth a look."), asked, remembered, failed)
+			text := fmt.Sprintf(i18n.T("VirusTotal: %d files asked about"), asked)
+			if remembered > 0 {
+				text += fmt.Sprintf(i18n.T(", %d answered from the last week"), remembered)
+			}
+			if failed > 0 {
+				text += fmt.Sprintf(i18n.T(", %d could not be read or asked about"), failed)
+			}
+			text += i18n.T(". What it said is in the lists, and anything flagged is under 08 Worth a look.")
 			switch {
 			case errors.Is(halt, context.Canceled):
 				v.status.SetText(fmt.Sprintf(i18n.T("Stopped. %s"), text))

@@ -20,25 +20,6 @@ To see what findings look like without having any, start it with `--demo`. It th
 .\LazaScope.exe --demo
 ```
 
-## A German window
-
-The window is in English unless German is asked for. German is never taken from Windows: a copy that was not told stays English, and so do the reports, the lists and the command line.
-
-```powershell
-.\LazaScope.exe --lang de
-```
-
-`--lang de` applies to that one start. `LAZASCOPE_LANG` sets it for every start from that terminal:
-
-```powershell
-$env:LAZASCOPE_LANG = "de"
-.\LazaScope.exe
-```
-
-`--lang` wins over the variable. `de-DE` and `de_AT` count as German; any other code leaves the English text in place. **Look again as administrator** hands the language on to the copy Windows starts, as it already did with the place.
-
-The English text is the key of the translation, so a text without a German entry is shown in English rather than going missing. The table is `internal/i18n/de.json`, and a test fails if a text in the window has no entry. The pages themselves, with their headings, introductions, column titles and table cells, come from the shared engine and stay English, as do the body of the reports and everything the command line prints.
-
 ## 01 Overview
 
 Six lights, one for each area.
@@ -244,6 +225,25 @@ Four things at the top work on every page:
 - **Analyst mode** ends each row's details with the exact evidence behind it, as an analyst would copy it into a ticket: registry places and task paths, command lines, process numbers, file sizes and times in UTC, SHA-256, the signature's source, signer, catalogue and the number Windows' check returned, version information, the raw answers of the antivirus and of VirusTotal, log records with their event numbers, and each finding's rule and ATT&CK techniques. **Copy details** copies it with the rest.
 - **Wallets...** opens the page about cryptocurrency wallets.
 - **VirusTotal...** opens the page about VirusTotal.
+
+## A German window
+
+The window is in English unless German is asked for. German is never taken from Windows: a copy that was not told stays English, and so do the reports, the lists and the command line.
+
+```powershell
+.\LazaScope.exe --lang de
+```
+
+`--lang de` applies to that one start. `LAZASCOPE_LANG` sets it for every start from that terminal:
+
+```powershell
+$env:LAZASCOPE_LANG = "de"
+.\LazaScope.exe
+```
+
+`--lang` wins over the variable. `de-DE` and `de_AT` count as German; any other code leaves the English text in place. **Look again as administrator** hands the language on to the copy Windows starts.
+
+The English text is the key of the translation, so a text without a German entry is shown in English rather than going missing. The table is `internal/i18n/de.json`, and a test fails if a text in the window has no entry. The pages themselves, with their headings, introductions, column titles and table cells, come from the `internal/view` package and stay English, as do the body of the reports and everything the command line prints.
 
 ## MITRE ATT&CK
 
